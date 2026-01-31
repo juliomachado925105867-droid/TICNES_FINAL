@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TICNES Lda IA - Inovação Digital</title>
+    <style>
+        /* 🎨 Variáveis de Cores e Reset */
+        :root {
+            --primary: #00FFC2;
+            --secondary: #4A00B7;
+            --bg-dark: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #f4f4f4;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ✨ Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 🧭 Header Modernizado */
+        header {
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        header h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #bbb;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 8px rgba(0, 255, 194, 0.5);
+        }
+
+        /* 🔍 Barra de Pesquisa Tech */
+        .search-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .input-search {
+            width: 80%;
+            max-width: 600px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: var(--card-bg);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-search:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 255, 194, 0.2);
+        }
+
+        /* 📦 Grid de Conteúdo */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 50px 0 30px;
+            color: white;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        /* 🧊 Cards (Box) */
+        .box {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: all 0.4s ease;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .box:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .box h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* 🔘 Botões e Links Especiais */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 15px 40px;
+            background: linear-gradient(90deg, var(--primary), #00c99a);
+            color: #0a0a0c;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 194, 0.4);
+        }
+
+        /* 📝 Formulário */
+        .form-container {
+            background: rgba(0, 0, 0, 0.4);
+            max-width: 500px;
+            margin: 0 auto 80px;
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid var(--secondary);
+        }
+
+        .form-container h2 { color: white; }
+
+        label { display: block; margin: 15px 0 5px; font-weight: 500; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #111;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--primary);
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: #00c99a; }
+
+        /* footer */
+        footer {
+            background: #050505;
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        /* 📱 Responsividade */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; font-size: 0.9rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>TICNES Lda IA</h2>
+    <nav>
+        <a href="#Servicos">Serviços</a>
+        <a href="#Vantagens">Vantagens</a>
+        <a href="#Parceiros">Fale Conosco</a>
+        <a href="#contacto">Contactos</a>
+    </nav>
+</header>
+
+<section class="search-section">
+    <input type="text" placeholder="Pesquisar soluções de IA..." class="input-search">
+</section>
+
+<section class="container">
+    <div class="box">
+        <h2>Visão</h2>
+        <p>Ser referência em soluções de IA em África, impulsionando empresas para o futuro digital.</p>
+    </div>
+    <div class="box">
+        <h2>Valores</h2>
+        <p>Inovação, ética, excelência técnica, foco em resultados e parceria com o cliente.</p>
+    </div>
+    <div class="box">
+        <h2>Objectivos</h2>
+        <p>Ajudar empresas a escalar com tecnologia inteligente, segura e orientada por dados.</p>
+    </div>
+    <div class="box">
+        <h2>Missão</h2>
+        <p>Transformar dados em decisões estratégicas através da inteligência artificial aplicada ao negócio.</p>
+    </div>
+</section>
+
+<h1 id="Servicos" class="section-title">Nossos Serviços</h1>
+<section class="container">
+    <div class="box">
+        <h2>Automação Inteligente</h2>
+        <p>Automatizamos processos empresariais para reduzir custos e aumentar a produtividade.</p>
+    </div>
+    <div class="box">
+        <h2>Análise de Dados</h2>
+        <p>Transformamos grandes volumes de dados em insights estratégicos para decisões rápidas.</p>
+    </div>
+    <div class="box">
+        <h2>Chatbots e Assistentes</h2>
+        <p>Atendimento ao cliente 24/7 com IA treinada para vendas e suporte.</p>
+    </div>
+    <div class="box">
+        <h2>Vendas e Marketing</h2>
+        <p>Previsão de vendas e recomendação personalizada de produtos.</p>
+    </div>
+</section>
+
+<h1 id="Vantagens" class="section-title">Vantagens da IA no Mercado</h1>
+<section class="container">
+    <div class="box"><p>Aumento significativo das vendas através da personalização.</p></div>
+    <div class="box"><p>Expansão global com análise de mercados em tempo real.</p></div>
+    <div class="box"><p>Decisões mais rápidas baseadas em dados.</p></div>
+    <div class="box"><p>Redução de custos operacionais e eficiência comercial.</p></div>
+</section>
+
+<div class="button-group">
+    <a href="trabalho.html" class="btn-action">Meu Projecto Pessoal</a>
+    <a href="tarefa.html" class="btn-action">Aceder Tarefas</a>
+</div>
+
+<div class="form-container" id="Parceiros">
+    <h2 style="text-align: center;">Fale Conosco</h2>
+    <form>
+        <label>Nome Completo</label>
+        <input type="text" placeholder="Digite seu nome" required>
+        <label>NIF</label>
+        <input type="text" placeholder="Digite seu NIF" required>
+        <label>E-mail</label>
+        <input type="email" placeholder="Digite seu e-mail" required>
+        <button type="submit" class="btn-submit">Enviar Pedido</button>
+    </form>
+</div>
+
+<footer id="contacto">
+    <h2>TICNES Lda IA</h2>
+    <p>Telefone: 953 186 182 | Email: info@ticnes.ai</p>
+    <p>Endereço: Talatona, Rua 84, Luanda - Angola</p>
+    <p style="margin-top: 20px; font-size: 0.8rem; color: #555;">&copy; 2025 TICNES IA. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
